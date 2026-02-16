@@ -1,77 +1,106 @@
-*{
-    margin: 0;
-    padding: 0;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-.char-img{
-    display: flex;
-    flex-direction: row;
-    height: 25rem;
-    margin: auto;
+.bg-audio {
+  display: none;
 }
 
-.character-container{
-    display: flex;
-    flex-direction: row;
-    justify-content: space-evenly;
-    gap: 10rem;
-    margin-top: 5rem;
+.charactersPage {
+  min-height: 100vh;
+  padding: clamp(12px, 2.5vw, 28px);
 }
 
-.char-btn{
-    display: flex;
-    flex-direction: row;
-    height: 3rem;
-    width: 15rem;
-    justify-content: center;
-    align-items: center;
-    background-color: rgba(0,0,0,0.7);
-    color: goldenrod;
-    font-family: Matrix;
-    font-size: 24px;
+/* Auto-Grid statt manueller Reihen */
+.charactersGrid {
+  display: grid;
+  gap: clamp(16px, 2.6vw, 34px);
+  margin-top: clamp(14px, 2vw, 22px);
+
+  /* Magic: passt automatisch Spalten an */
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  align-items: start;
 }
+
+/*
+  WICHTIG: Damit deine Character-Komponenten in der Grid-Zelle "zentriert" wirken.
+  Falls deine Komponenten schon einen Wrapper haben, kannst du das dort setzen.
+*/
+.charactersGrid > * {
+  display: grid;
+  justify-items: center;
+}
+
+/* Deine bisherigen Styles, aber responsive gemacht */
+.char-img {
+  width: 100%;
+  height: auto;
+  max-height: min(42vh, 380px);
+  object-fit: contain;
+  display: block;
+}
+
+/* Button skalieren */
+.char-btn {
+  width: min(16rem, 90%);
+  height: 3rem;
+  display: grid;
+  place-items: center;
+
+  background-color: rgba(0, 0, 0, 0.7);
+  color: goldenrod;
+
+  font-family: Matrix, sans-serif;
+  font-size: clamp(1rem, 1.6vw, 1.25rem);
+  border-radius: 999px;
+}
+
+/* Optional: auf sehr großen Screens eher 4 Spalten (nur wenn du willst) */
+@media (min-width: 1200px) {
+  .charactersGrid {
+    grid-template-columns: repeat(4, minmax(220px, 1fr));
+  }
+}
+
+/* -------- Modal CSS (deins, leicht verbessert) -------- */
 
 body.active-modal {
-    overflow-y: hidden;
+  overflow-y: hidden;
 }
 
-.btn-modal {
-    padding: 10px 20px;
-    display: block;
-    margin: 100px auto 0;
-    font-size: 18px;
-}
-
-.modal, .overlay {
-    width: 100vw;
-    height: 100vh;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    position: fixed;
+.modal,
+.overlay {
+  width: 100vw;
+  height: 100vh;
+  inset: 0;
+  position: fixed;
 }
 
 .overlay {
-    background: rgba(49,49,49,0.8);
+  background: rgba(49, 49, 49, 0.8);
 }
+
 .modal-content {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    line-height: 1.4;
-    background: #f1f1f1;
-    padding: 14px 28px;
-    border-radius: 3px;
-    max-width: 600px;
-    min-width: 300px;
-    overflow: scroll;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  line-height: 1.4;
+  background: #f1f1f1;
+  padding: 14px 18px;
+  border-radius: 10px;
+
+  width: min(92vw, 700px);
+  max-height: min(80vh, 700px);
+  overflow: auto;
 }
 
 .close-modal {
-    position: absolute;
-    top: 10px;
-    right: 10px;
-    padding: 5px 7px;
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 5px 7px;
 }

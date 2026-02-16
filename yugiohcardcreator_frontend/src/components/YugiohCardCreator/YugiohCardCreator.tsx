@@ -1,32 +1,41 @@
-import React, {useState} from 'react'
-import Header from '../Header/Header'
-import "./YugiohCardCreator.css"
+import React, { useMemo, useState } from "react";
+import Header from "../Header/Header";
+import "./YugiohCardCreator.css";
 import { createArraysWithIds } from "../../utils/array";
 
 import kaibamusic from "../../media/kaibamusic.mp3";
-import normalcard from '../../media/normal.png';
-import effectcard from '../../media/effect.png';
-import fusioncard from '../../media/fusion.png';
-import ritualcard from '../../media/ritual.png';
-import synchrocard from '../../media/synchro.png';
-import xyzcard from '../../media/xyz.png';
-import levelstarNormal from '../../media/levelstar_normal.png';
-import levelstarXyz from '../../media/levelstar_xyz.png';
+import normalcard from "../../media/normal.png";
+import effectcard from "../../media/effect.png";
+import fusioncard from "../../media/fusion.png";
+import ritualcard from "../../media/ritual.png";
+import synchrocard from "../../media/synchro.png";
+import xyzcard from "../../media/xyz.png";
+import levelstarNormal from "../../media/levelstar_normal.png";
+import levelstarXyz from "../../media/levelstar_xyz.png";
 
-import dark from "../../media/dark.png"
-import light from "../../media/light.png"
-import divine from "../../media/divine.png"
-import fire from "../../media/fire.png"
-import earth from "../../media/earth.png"
-import wind from "../../media/wind.png"
-import water from "../../media/water.png"
-
+import dark from "../../media/dark.png";
+import light from "../../media/light.png";
+import divine from "../../media/divine.png";
+import fire from "../../media/fire.png";
+import earth from "../../media/earth.png";
+import wind from "../../media/wind.png";
+import water from "../../media/water.png";
 
 const attributes = [dark, light, divine, earth, fire, wind, water];
-
-const cardtypes = [ normalcard, effectcard, fusioncard, ritualcard, synchrocard, xyzcard,];
+const cardtypes = [
+  normalcard,
+  effectcard,
+  fusioncard,
+  ritualcard,
+  synchrocard,
+  xyzcard,
+];
 
 function YugiohCardCreator() {
+  const levelOptions = useMemo(
+    () => Array.from({ length: 13 }, (_, i) => i),
+    [],
+  );
 
   const [normalStars, setNormalStars] = useState<{ id: string }[]>([]);
   const [xyzStars, setXyzStars] = useState<{ id: string }[]>([]);
@@ -41,58 +50,56 @@ function YugiohCardCreator() {
   const [img, setImg] = useState({} as File);
   const [url, setUrl] = useState("");
 
+  const isXyz = card === xyzcard;
 
   const addCard = () => {
     fetch(`http://localhost:8080/cards`, {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
+      headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        name: name,
-        attribute: attribute,
+        name,
+        attribute,
         xyzlevel: xyzStars.length,
         normallevel: normalStars.length,
         cardtype: card,
-        type: type,
-        race: race,
-        description: description,
-        attack: attack,
-        defence: defence,
+        type,
+        race,
+        description,
+        attack,
+        defence,
         image: url,
       }),
     })
-        .then((response) => response.json())
-        .then(() => {
-          setName("");
-          setAttribute("");
-          setNormalStars([]);
-          setXyzStars([]);
-          setType("");
-          setRace("");
-          setAttack("");
-          setDefence("");
-          setImg({} as File);
-          setCard('');
-          setDescription('');
-          setUrl('');
-        });
+      .then((response) => response.json())
+      .then(() => {
+        setName("");
+        setAttribute(undefined);
+        setNormalStars([]);
+        setXyzStars([]);
+        setType("");
+        setRace("");
+        setAttack("");
+        setDefence("");
+        setImg({} as File);
+        setCard(undefined);
+        setDescription("");
+        setUrl("");
+      });
   };
 
-  const changeAttribute = (src: string) => {
-    setAttribute(src);
-  };
+  const changeAttribute = (src: string) => setAttribute(src);
+  const changeType = (types: string) => setType(types);
+  const changeRace = (races: string) => setRace(races);
 
-  const changeType = (types: string) => {
-    setType(types);
-  };
+  const changeCard = (cardSrc: string) => {
+    setCard(cardSrc);
 
-  const changeCard = (card: string) => {
-    setCard(card);
-  };
-
-  const changeRace = (races: string) => {
-    setRace(races);
+    // Sterne sauber trennen je nach Kartentyp
+    if (cardSrc === xyzcard) {
+      setNormalStars([]);
+    } else {
+      setXyzStars([]);
+    }
   };
 
   const changeLevel = (stars: number) => {
@@ -100,12 +107,12 @@ function YugiohCardCreator() {
   };
 
   const changeXyzLevel = (xyzlevel: number) => {
-    if (card === xyzcard) {
-      setXyzStars(createArraysWithIds(xyzlevel));
-    }
+    if (card === xyzcard) setXyzStars(createArraysWithIds(xyzlevel));
   };
 
   const performFileUpload = () => {
+    if (!img || !img.size) return;
+
     const formData = new FormData();
     formData.append("file", img);
     formData.append("upload_preset", "yugiohcardcreator");
@@ -114,241 +121,266 @@ function YugiohCardCreator() {
       method: "POST",
       body: formData,
     })
-        .then((response) => response.json())
-        .then((data) => setUrl(data.secure_url));
+      .then((response) => response.json())
+      .then((data) => setUrl(data.secure_url));
   };
 
+  const starsToRender = isXyz ? xyzStars : normalStars;
+  const starImgSrc = isXyz ? levelstarXyz : levelstarNormal;
 
   return (
-      <div className="body-container">
-        <div>
-          <Header/>
-        </div>
-        <div className="attribute_card">
-          {attribute && <img src={attribute} alt="character Attribute" />}
-        </div>
+    <div className="ygoPage">
+      <Header />
 
-        <div className="cardtype-container">
-          {card && <img src={card} alt="character Card" />}
-        </div>
-
-        <div className="star-container">
-          {normalStars.map((star) => {
-            return <img key={star.id} className="star" src={levelstarNormal} alt="" />;
-          })}
-        </div>
-
-        <div className="star-container2">
-          {xyzStars.map((star2) => {
-            return (
-                <img key={star2.id} className="star2" src={levelstarXyz} alt="" />
-            );
-          })}
-        </div>
-
-        <div className="name-container">{name}</div>
-
-        <div className="race-container">
-          {race}/{type}
-        </div>
-
-        <div className="attack-container">{attack}</div>
-
-        <div className="defence-container">{defence}</div>
-
-        <div className="inputfield">
-          <input
-              onChange={(e) => setName(e.target.value)}
-              className="input-items"
-              type="text"
-              placeholder="Name"
-          />
-
-          <label className="level-text">Level:</label>
-          <select
-              onChange={(e) => changeLevel(parseInt(e.target.value))}
-              className="level"
-              name="Level"
-          >
-            <option>0</option>
-            <option>1</option>
-            <option>2</option>
-            <option>3</option>
-            <option>4</option>
-            <option>5</option>
-            <option>6</option>
-            <option>7</option>
-            <option>8</option>
-            <option>9</option>
-            <option>10</option>
-            <option>11</option>
-            <option>12</option>
-          </select>
-
-          <label className="xyzlevel-text">Xyz-Level:</label>
-          <select
-              onChange={(e) => changeXyzLevel(parseInt(e.target.value))}
-              name="xyzlevel"
-              className="xyzLevel"
-          >
-            <option>0</option>
-            <option>1</option>
-            <option>2</option>
-            <option>3</option>
-            <option>4</option>
-            <option>5</option>
-            <option>6</option>
-            <option>7</option>
-            <option>8</option>
-            <option>9</option>
-            <option>10</option>
-            <option>11</option>
-            <option>12</option>
-          </select>
-
-          <label className="attribute-text">Attribute:</label>
-          <div className="attribute-container">
-            {attributes.map((attribute) => {
-              return (
-                  <button
-                      key={attribute}
-                      className="btn"
-                      onClick={() => {
-                        changeAttribute(attribute);
-                      }}
-                  >
-                    <img src={attribute} alt="" className="attribute-img" />
-                  </button>
-              );
-            })}
-          </div>
-          <div>
-            <label className="race-text">Race:</label>
-            <select
-                onChange={(e) => changeRace(e.target.value)}
-                className="race"
-                name="Race"
-            >
-              <option></option>
-              <option>Aqua</option>
-              <option>Beast</option>
-              <option>Beast-Warrior</option>
-              <option>Dinosaur</option>
-              <option>Divine-Beast</option>
-              <option>Dragon</option>
-              <option>Fairy</option>
-              <option>Fiend</option>
-              <option>Fish</option>
-              <option>Insect</option>
-              <option>Machine</option>
-              <option>Plant</option>
-              <option>Psychic</option>
-              <option>Pyro</option>
-              <option>Reptile</option>
-              <option>Rock</option>
-              <option>Sea Serpent</option>
-              <option>Spellcaster</option>
-              <option>Thunder</option>
-              <option>Winged Beast</option>
-              <option>Wyrm</option>
-              <option>Zombie</option>
-            </select>
-          </div>
-
-          <div>
-            <label className="type-text">Type:</label>
-            <select
-                onChange={(e) => changeType(e.target.value)}
-                className="type"
-                name="Type"
-            >
-              <option></option>
-              <option>Effect</option>
-              <option>Fusion</option>
-              <option>Normal</option>
-              <option>Ritual</option>
-              <option>Synchro</option>
-              <option>Xyz</option>
-            </select>
-          </div>
-
-          <label className="cardtype-text">CardType:</label>
-          <div className="cardtype-array">
-            {cardtypes.map((cardtypes) => {
-              return (
-                  <button
-                      key={cardtypes}
-                      className="cardtype-btn"
-                      onClick={() => {
-                        changeCard(cardtypes);
-                      }}
-                  >
-                    <img src={cardtypes} alt="" className="attribute-img" />
-                  </button>
-              );
-            })}
-          </div>
-
-          <div>
-            <label className="attack-text">ATK:</label>
-            <input
-                onChange={(e) => setAttack(e.target.value)}
-                type="text"
-                className="attack"
+      <main className="ygoLayout">
+        {/* LEFT: Preview */}
+        <section className="previewPanel">
+          <div className={`cardPreview ${isXyz ? "isXyz" : ""}`}>
+            <img
+              className="cardFrame"
+              src={card || normalcard}
+              alt="Card frame"
             />
-          </div>
 
-          <div>
-            <label className="defence-text">DEF:</label>
-            <input
-                onChange={(e) => setDefence(e.target.value)}
-                type="text"
-                className="defence"
-            />
-          </div>
+            {url && <img className="artImage" src={url} alt="Artwork" />}
 
-          <textarea
-              onChange={(e) => setDescription(e.target.value)}
-              className="descript-text"
-              placeholder="Description..."
-          />
+            {/* Kartenname (oben) */}
+            <div className="cardName">{name || " "}</div>
 
-          <div>
-            <label className="upload-text">Image:</label>
-            <input
-                className="upload"
-                type="file"
-                onChange={(ev) => {
-                  if (ev.target.files != null) {
-                    setImg(ev.target.files[0]);
-                  }
-                }}
-            />
-          </div>
-
-          <div className="uploadButton">
-            {img.size > 0 && (
-                <button onClick={performFileUpload}>Upload Image</button>
+            {/* Eigenschaft / Attribut (oben rechts) */}
+            {attribute && (
+              <img className="cardAttribute" src={attribute} alt="Attribute" />
             )}
+
+            {/* Stufe / Sterne */}
+            <div className={`stars ${isXyz ? "starsXyz" : "starsNormal"}`}>
+              {starsToRender.map((s) => (
+                <img key={s.id} src={starImgSrc} alt="" />
+              ))}
+            </div>
+
+            {/* Typ / Rasse (unter Bild) */}
+            <div className="cardTypeLine">
+              {race || type ? `${race}${race && type ? "/" : ""}${type}` : " "}
+            </div>
+
+            {/* Kartentext */}
+            <div className="cardDesc">{description || " "}</div>
+
+            {/* ATK / DEF */}
+            <div className="cardAtk">{attack || " "}</div>
+            <div className="cardDef">{defence || " "}</div>
           </div>
-        </div>
+        </section>
 
-        <div className="desc-container">{description}</div>
+        {/* RIGHT: Editor */}
+        <section className="editorPanel">
+          <div className="editorHeader">
+            <h2 className="editorTitle">{name || "Yu-Gi-Oh Card Creator"}</h2>
+          </div>
 
-        <div>
-          {url && <img className="monsterImage" src={url} alt="uploaded pic" />}
-        </div>
+          <form
+            className="editorForm"
+            onSubmit={(e) => {
+              e.preventDefault();
+              addCard();
+            }}
+          >
+            <div className="formRow">
+              <label className="lbl">Name</label>
+              <input
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                className="txt"
+                type="text"
+                placeholder="Blue-Eyes White Dragon"
+              />
+            </div>
 
-        <div className="save-container">
-          <button onClick={addCard} className="save-button">
-            Save this Card
-          </button>
-        </div>
-        <audio autoPlay loop>
-          <source src={kaibamusic} type="audio/mpeg"/>
-        </audio>
-      </div>
+            <div className="formRow formRow2">
+              <div>
+                <label className="lbl">Level</label>
+                <select
+                  className="sel"
+                  value={normalStars.length}
+                  onChange={(e) => changeLevel(parseInt(e.target.value))}
+                  disabled={isXyz}
+                >
+                  {levelOptions.map((n) => (
+                    <option key={n} value={n}>
+                      {n}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div>
+                <label className="lbl">Xyz-Level</label>
+                <select
+                  className="sel"
+                  value={xyzStars.length}
+                  onChange={(e) => changeXyzLevel(parseInt(e.target.value))}
+                  disabled={!isXyz}
+                >
+                  {levelOptions.map((n) => (
+                    <option key={n} value={n}>
+                      {n}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
+
+            <div className="formRow">
+              <label className="lbl">Attribute</label>
+              <div className="iconGrid">
+                {attributes.map((a) => (
+                  <button
+                    type="button"
+                    key={a}
+                    className={`iconBtn ${attribute === a ? "selected" : ""}`}
+                    onClick={() => changeAttribute(a)}
+                    aria-label="Set attribute"
+                  >
+                    <img src={a} alt="" />
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="formRow formRow2">
+              <div>
+                <label className="lbl">Type</label>
+                <select
+                  className="sel"
+                  value={type}
+                  onChange={(e) => changeType(e.target.value)}
+                >
+                  <option value=""></option>
+                  <option value="Effect">Effect</option>
+                  <option value="Fusion">Fusion</option>
+                  <option value="Normal">Normal</option>
+                  <option value="Ritual">Ritual</option>
+                  <option value="Synchro">Synchro</option>
+                  <option value="Xyz">Xyz</option>
+                </select>
+              </div>
+
+              <div>
+                <label className="lbl">Race</label>
+                <select
+                  className="sel"
+                  value={race}
+                  onChange={(e) => changeRace(e.target.value)}
+                >
+                  <option value=""></option>
+                  <option value="Aqua">Aqua</option>
+                  <option value="Beast">Beast</option>
+                  <option value="Beast-Warrior">Beast-Warrior</option>
+                  <option value="Dinosaur">Dinosaur</option>
+                  <option value="Divine-Beast">Divine-Beast</option>
+                  <option value="Dragon">Dragon</option>
+                  <option value="Fairy">Fairy</option>
+                  <option value="Fiend">Fiend</option>
+                  <option value="Fish">Fish</option>
+                  <option value="Insect">Insect</option>
+                  <option value="Machine">Machine</option>
+                  <option value="Plant">Plant</option>
+                  <option value="Psychic">Psychic</option>
+                  <option value="Pyro">Pyro</option>
+                  <option value="Reptile">Reptile</option>
+                  <option value="Rock">Rock</option>
+                  <option value="Sea Serpent">Sea Serpent</option>
+                  <option value="Spellcaster">Spellcaster</option>
+                  <option value="Thunder">Thunder</option>
+                  <option value="Winged Beast">Winged Beast</option>
+                  <option value="Wyrm">Wyrm</option>
+                  <option value="Zombie">Zombie</option>
+                </select>
+              </div>
+            </div>
+
+            <div className="formRow">
+              <label className="lbl">CardType / Frame</label>
+              <div className="iconGrid iconGridWide">
+                {cardtypes.map((ct) => (
+                  <button
+                    type="button"
+                    key={ct}
+                    className={`iconBtn ${card === ct ? "selected" : ""}`}
+                    onClick={() => changeCard(ct)}
+                    aria-label="Set card frame"
+                  >
+                    <img src={ct} alt="" />
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="formRow formRow2">
+              <div>
+                <label className="lbl">ATK</label>
+                <input
+                  className="txt"
+                  value={attack}
+                  onChange={(e) => setAttack(e.target.value)}
+                />
+              </div>
+              <div>
+                <label className="lbl">DEF</label>
+                <input
+                  className="txt"
+                  value={defence}
+                  onChange={(e) => setDefence(e.target.value)}
+                />
+              </div>
+            </div>
+
+            <div className="formRow">
+              <label className="lbl">Description</label>
+              <textarea
+                className="ta"
+                value={description}
+                onChange={(e) => setDescription(e.target.value)}
+                placeholder="Description..."
+              />
+            </div>
+
+            <div className="formRow">
+              <label className="lbl">Image</label>
+              <div className="uploadRow">
+                <input
+                  className="file"
+                  type="file"
+                  onChange={(ev) => {
+                    if (ev.target.files?.[0]) setImg(ev.target.files[0]);
+                  }}
+                />
+                <button
+                  type="button"
+                  className="btnPrimary"
+                  disabled={!img?.size}
+                  onClick={performFileUpload}
+                >
+                  Upload Image
+                </button>
+              </div>
+
+              {url && <div className="hint">✅ Upload ok</div>}
+            </div>
+
+            <button type="submit" className="btnSave">
+              Save this Card
+            </button>
+          </form>
+        </section>
+      </main>
+
+      <audio autoPlay loop>
+        <source src={kaibamusic} type="audio/mpeg" />
+      </audio>
+    </div>
   );
 }
 
-export default YugiohCardCreator
+export default YugiohCardCreator;

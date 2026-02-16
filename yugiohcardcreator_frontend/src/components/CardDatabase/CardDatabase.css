@@ -1,135 +1,142 @@
-*{
-    margin: 0;
-    padding: 0;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-.savedCard{
-    display: flex;
-    height: 100%;
-    width: 100%;
-    margin-top: 50px;
-    margin-left: 6rem;
+.bg-audio {
+  display: none;
 }
 
-
-.savedcardtype{
-    height: 30rem;
+.db {
+  min-height: 100vh;
+  padding: clamp(12px, 2.5vw, 28px);
 }
 
-.savedimage{
-    display: flex;
-    height: 16.1rem;
-    position: relative;
-    top: 7rem;
-    right: 17.55rem;
-    width: 14.55rem;
+/* Liste */
+.db__list {
+  display: grid;
+  gap: clamp(16px, 2.6vw, 28px);
+  margin-top: clamp(14px, 2vw, 22px);
 }
 
-.details-container{
-    display: flex;
-    background-color: rgba(0, 0, 0, 0.8);
-    position: absolute;
-    width: 40rem;
-    height: 29.7rem;
-    left: 37rem;
-    overflow: auto;
+/* Jede Karte: links Preview, rechts Details */
+.cardRow {
+  display: grid;
+  grid-template-columns: minmax(220px, 360px) 1fr;
+  gap: clamp(14px, 2.5vw, 26px);
+  align-items: start;
 }
 
-.savedattribute{
-    display: flex;
-    width: 30px;
-    height: 30px;
-    position: absolute;
-    top: 8rem;
-    left: 7rem;
+/* Preview (Frame + Art) */
+.cardPreview {
+  position: relative;
+  width: min(360px, 92vw);
 }
 
-.attribute-txt{
-    display: flex;
-    position: absolute;
-    color: white;
-    top: 8.5rem;
-    font-size: 20px;
-    font-family: Matrix;
-    left: 20px;
+.cardFrame {
+  width: 100%;
+  height: auto;
+  display: block;
 }
 
-.savedname{
-    display: flex;
-    position: absolute;
-    color: white;
-    font-size: 20px;
-    font-family: Matrix;
-    top: 2.5rem;
-    left: 20px;
+/* Overlay Artwork: Prozentwerte -> responsive */
+.cardArt {
+  position: absolute;
+
+  /* Diese Werte entsprechen ungefähr deinem alten Layout */
+  top: 23%;
+  left: 11.5%;
+  width: 77%;
+
+  height: auto;
+  display: block;
 }
 
-.savedrace{
-    display: flex;
-    position: absolute;
-    color: white;
-    font-size: 20px;
-    font-family: Matrix;
-    top: 5.5rem;
-    left: 20px;
+/* Details */
+.cardDetails {
+  background-color: rgba(0, 0, 0, 0.82);
+  border-radius: 16px;
+  padding: clamp(12px, 2vw, 18px);
+  color: white;
+
+  /* Falls viel Text: scrollt innerhalb der Box */
+  max-height: min(520px, 70vh);
+  overflow: auto;
 }
 
-.savedtype{
-    display: flex;
-    position: absolute;
-    color: white;
-    font-size: 20px;
-    font-family: Matrix;
-    top: 11.5rem;
-    left: 20px;
+.cardTitle {
+  font-family: Matrix, sans-serif;
+  font-size: clamp(1.1rem, 2vw, 1.6rem);
+  color: goldenrod;
+  margin-bottom: 12px;
 }
 
-.savedlevel{
-    display: flex;
-    position: absolute;
-    color: white;
-    font-size: 20px;
-    font-family: Matrix;
-    top: 14.5rem;
-    left: 20px;
+/* Details als Grid statt absolut */
+.detailsGrid {
+  display: grid;
+  gap: 10px;
 }
 
-.savedxyzlevel{
-    display: flex;
-    position: absolute;
-    color: white;
-    font-size: 20px;
-    font-family: Matrix;
-    top: 17.5rem;
-    left: 20px;
+.detail {
+  display: grid;
+  grid-template-columns: 130px 1fr;
+  gap: 12px;
+  align-items: start;
+  font-family: Matrix, sans-serif;
+  font-size: clamp(0.95rem, 1.5vw, 1.15rem);
 }
 
-.savedattack{
-    display: flex;
-    position: absolute;
-    color: white;
-    font-size: 20px;
-    font-family: Matrix;
-    top: 20.5rem;
-    left: 20px;
+.detail dt {
+  opacity: 0.9;
 }
 
-.saveddefence{
-    display: flex;
-    position: absolute;
-    color: white;
-    font-size: 20px;
-    font-family: Matrix;
-    top: 23.5rem;
-    left: 20px;
+.detail dd {
+  margin: 0;
 }
 
-.saveddescription{
-    display: flex;
-    position: absolute;
-    color: white;
-    font-size: 20px;
-    font-family: Matrix;
-    top: 26.5rem;
-    left: 20px;
+/* Attribute Icon inline */
+.attributeValue {
+  display: flex;
+  align-items: center;
+}
+
+.attributeIcon {
+  width: 30px;
+  height: 30px;
+}
+
+/* Description: mehr Platz */
+.detail--desc {
+  grid-template-columns: 130px 1fr;
+}
+
+.descText {
+  line-height: 1.35;
+  white-space: pre-wrap;
+}
+
+/* Tablet/Handy: untereinander */
+@media (max-width: 900px) {
+  .cardRow {
+    grid-template-columns: 1fr;
+  }
+
+  .cardPreview {
+    margin-inline: auto;
+  }
+}
+
+/* Sehr klein: Details labels etwas schmaler */
+@media (max-width: 420px) {
+  .detail {
+    grid-template-columns: 110px 1fr;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto;
+  }
 }

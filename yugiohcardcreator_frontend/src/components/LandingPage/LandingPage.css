@@ -1,97 +1,171 @@
-*{
-    margin: 0;
-    padding: 0;
+/* Base reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-.logo{
-    position: absolute;
-    left: 28rem;
-    top: 0rem ;
-    height: 150px;
+.bg-audio {
+  display: none; /* optional: Audio-Element nicht sichtbar */
 }
 
-.apptitle{
-    display: flex;
-    position: absolute;
-    left: 28rem;
-    top: 10rem;
-    font-size: 40px;
-    background-color: black;
-    width: 26rem;
-    color: white;
-    justify-content: center;
+.landing {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  /* Falls du ein Background-Image hast, kannst du es hier setzen */
+  /* background: url(...) center/cover no-repeat; */
 }
 
-.old-enterlink{
-    display: flex;
-    position: absolute;
-    left: 30rem;
-    top: 15rem;
-    font-size: 35px;
-    text-decoration: none;
-    color: goldenrod;
-    width: 22rem;
-    justify-content: center;
-    border: 1px solid black;
-    background-color: rgba(0,0,0,0.7);
-    font-family: Hieroglify;
+.landing__header {
+  padding: clamp(16px, 3vw, 32px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(12px, 2vw, 18px);
+  text-align: center;
 }
 
-@keyframes fadeInText {
-    0% { opacity: 0; }
-    100% { opacity: 1; }
+.landing__logo {
+  width: clamp(110px, 18vw, 180px);
+  height: auto;
 }
 
-.yugi{
-    position: absolute;
-    height: 30rem;
-    bottom: 0rem;
-    left: 10rem;
+.landing__title {
+  font-size: clamp(1.4rem, 4vw, 2.5rem);
+  background-color: rgba(0, 0, 0, 0.85);
+  color: #fff;
+  padding: 0.5rem 1rem;
+  border-radius: 10px;
+  max-width: min(92vw, 900px);
 }
 
-.imgyugi{
-    animation: fadeIn 3s;
+/* CTA / Enter Button */
+.landing__cta {
+  margin-top: clamp(6px, 1vw, 10px);
 }
 
-@keyframes fadeIn {
-    0% { opacity: 0; }
-    100% { opacity: 1; }
+/* wrap wird zur "Button-Fläche" */
+.wrap {
+  position: relative;
+  width: min(320px, 84vw);
+  height: 64px;
+}
+
+/* beide Links liegen übereinander */
+.old-enterlink,
+.new-enterlink {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+
+  border: 1px solid rgba(0, 0, 0, 0.6);
+  background-color: rgba(0, 0, 0, 0.7);
+  border-radius: 12px;
+
+  font-size: clamp(1.2rem, 3.2vw, 2rem);
+  transition:
+    opacity 0.35s linear,
+    transform 0.2s ease;
+}
+
+/* Default */
+.old-enterlink {
+  opacity: 1;
+  font-family: Hieroglify, serif;
 }
 
 .new-enterlink {
-    display: flex;
-    position: absolute;
-    left: 30rem;
-    top: 15rem;
-    font-size: 35px;
-    text-decoration: none;
-    color: goldenrod;
-    width: 22rem;
-    justify-content: center;
-    border: 1px solid black;
-    background-color: rgba(0,0,0,0.7);
-    font-family: Matrix;
-    opacity: 0;
-}
-
-.old-enterlink, .new-enterlink {
-    transition: opacity 0.5s linear;
+  opacity: 0;
+  font-family: Matrix, sans-serif;
 }
 
 .wrap:hover .old-enterlink {
-    opacity: 0;
+  opacity: 0;
 }
 .wrap:hover .new-enterlink {
-    opacity: 1;
+  opacity: 1;
 }
 
-.lnk{
-    text-decoration: none;
-    color: white;
+/* optional: kleiner Hover-Boost */
+.wrap:hover .old-enterlink,
+.wrap:hover .new-enterlink {
+  transform: translateY(-1px);
 }
-.kaiba{
-    position: absolute;
-    height: 30rem;
-    bottom: 0rem;
-    left: 56rem;
+
+.lnk {
+  text-decoration: none;
+  color: #fff;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+}
+
+/* Characters Bereich: nimmt restliche Höhe ein */
+.landing__characters {
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: clamp(10px, 3vw, 40px);
+
+  padding: 0 clamp(10px, 4vw, 60px) clamp(10px, 3vw, 40px);
+
+  animation: fadeIn 1.2s ease both;
+}
+
+.character {
+  width: min(42vw, 420px);
+  height: auto;
+  max-height: min(56vh, 520px);
+  object-fit: contain;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* sehr kleine Screens: Figuren kleiner, mehr Platz für Titel/Button */
+@media (max-width: 600px) {
+  .landing__characters {
+    justify-content: center;
+  }
+
+  .character {
+    width: min(44vw, 260px);
+    max-height: 40vh;
+  }
+}
+
+/* optional: ganz kleine Screens – eine Figur ausblenden, damit nichts gequetscht wird */
+@media (max-width: 420px) {
+  .character--right {
+    display: none;
+  }
+  .character--left {
+    width: min(70vw, 280px);
+  }
+}
+
+/* Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .landing__characters {
+    animation: none;
+  }
+  .old-enterlink,
+  .new-enterlink {
+    transition: none;
+  }
 }

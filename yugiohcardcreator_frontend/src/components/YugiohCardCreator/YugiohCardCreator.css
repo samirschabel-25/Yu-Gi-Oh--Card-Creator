@@ -1,395 +1,306 @@
-*{
-    margin: 0;
-    padding: 0;
+* {
+  box-sizing: border-box;
 }
 
-.body-container{
-    background-color: rgba(0,0,0,0.5);
-    background-repeat: no-repeat;
-    background-size: cover;
-    background-attachment: fixed;
+.ygoPage {
+  min-height: 100vh;
+  padding: 16px;
 }
 
-.title_cardcreator{
-    display: flex;
-    justify-content: center;
-    width: 30%;
-    position: absolute;
-    left: 55rem;
-    bottom: 36rem;
-    color: gold;
-    font-size: 40px;
+/* ===== Layout: responsive 2 columns -> 1 column ===== */
+.ygoLayout {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(280px, 420px) 1fr;
+  gap: 24px;
+  align-items: start;
 }
 
-.cardtype-text{
-    color: white;
-    position: absolute;
-    top: 9.2rem;
-    font-size: 20px;
-    left: 10px;
+@media (max-width: 900px) {
+  .ygoLayout {
+    grid-template-columns: 1fr;
+  }
 }
 
-.cardtype-array{
-    display: flex;
-    flex-wrap: wrap;
-    position: absolute;
-    top: 9rem;
-    left: 7rem;
-    gap: 25px;
+/* ===== Preview Panel ===== */
+.previewPanel {
+  display: flex;
+  justify-content: center;
 }
 
-.cardtype-container{
-    display: flex;
-    position: absolute;
-    height: 30rem;
-    top: 6.5rem;
-    left: 13rem;
-
+/* Card wrapper: alles relativ -> Overlays bleiben stabil */
+.cardPreview {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  aspect-ratio: 59 / 86; /* Yu-Gi-Oh Kartenseitenverhältnis */
 }
 
-.inputfield{
-    display: flex;
-    position: absolute;
-    left: 50rem;
-    top: 7rem;
-    background-color: rgba(0, 0, 0, 0.5);
+/* Kartenframe */
+.cardFrame {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.45));
 }
 
-.input-items{
-    width: 25rem;
-    font-size: 30px;
-    font-family: Matrix;
-    text-align: center;
-    background-color: grey;
-    color: white;
+/* Artwork (Kartenbild) */
+.artImage {
+  position: absolute;
+  left: 15.2%;
+  top: 23.4%;
+  width: 70%;
+  height: 53%;
+  object-fit: cover;
+  border-radius: 2px;
 }
 
-.level{
-    display: flex;
-    position: absolute;
-    top: 50px;
-    left: 6.5rem;
-    width: 3rem;
-    height: 30px;
-    text-align: center;
-    font-size: 15px;
-    border-radius: 10px;
+/* Kartenname (oben) */
+.cardName {
+  position: absolute;
+  top: 7%;
+  left: 10%;
+  right: 18%;
+  font-family: Matrix, serif;
+  font-size: clamp(14px, 2vw, 23px);
+  color: gold;
+  letter-spacing: -0.5px;
+  text-shadow: 0 2px 2px rgba(0, 0, 0, 0.35);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.level-text{
-    color: white;
-    position: absolute;
-    top: 52px;
-    font-size: 20px;
-    left: 10px;
+/* Attribut (Eigenschaft) oben rechts */
+.cardAttribute {
+  position: absolute;
+  top: 6%;
+  right: 10%;
+  width: 10%;
+  height: auto;
+  border-radius: 999px;
 }
 
-
-
-.xyzlevel-text{
-    color: white;
-    position: absolute;
-    top: 52px;
-    font-size: 20px;
-    left: 13rem;
+/* Sterne: Normal rechts, Xyz links */
+.stars {
+  position: absolute;
+  top: 16.5%;
+  display: flex;
+  gap: 1px;
+  z-index: 2;
+}
+.stars img {
+  height: clamp(10px, 2.2vw, 22px);
+  width: auto;
+  border-radius: 999px;
 }
 
-.xyzLevel{
-    display: flex;
-    position: absolute;
-    top: 50px;
-    left: 20.5rem;
-    width: 3rem;
-    height: 30px;
-    text-align: center;
-    font-size: 15px;
-    border-radius: 10px;
+.starsNormal {
+  right: 12%;
+  flex-direction: row-reverse;
 }
 
-
-
-.descript-text{
-    width: 25rem;
-    font-size: 15px;
-    font-family:Arial, Helvetica, sans-serif;
-    display: flex;
-    position: absolute;
-    top: 20rem;
-    height: 7rem;
-    background-color: grey;
-    color: white;
+.starsXyz {
+  left: 14%;
+  flex-direction: row;
 }
 
-.attribute-text{
-    color: white;
-    position: absolute;
-    top: 6.2rem;
-    font-size: 20px;
-    left: 10px;
+/* Typ/Rasse (unter Kartenbild) */
+.cardTypeLine {
+  position: absolute;
+  top: 82.5%;
+  left: 11%;
+  width: 70%;
+  font-family: Matrix, serif;
+  font-weight: 700;
+  font-size: clamp(10px, 1.6vw, 16px);
+  color: #111;
 }
 
-.attribute-container{
-    display: flex;
-    flex-wrap: wrap;
-    position: absolute;
-    top: 6rem;
-    left: 7rem;
-    gap: 10px;
+/* Kartengeschichte / Beschreibung */
+.cardDesc {
+  position: absolute;
+  top: 86%;
+  left: 11%;
+  width: 80%;
+  height: 12.5%;
+  overflow: auto;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: clamp(8px, 1.25vw, 11px);
+  line-height: 1.15;
+  color: #111;
 }
 
-.attribute-img{
-    display: flex;
-    height: 25px;
-    border-radius: 10px;
+/* Angriff / Verteidigung unten rechts */
+.cardAtk,
+.cardDef {
+  position: absolute;
+  right: 10%;
+  font-family: "Courier New", Courier, monospace;
+  font-weight: 700;
+  font-size: clamp(14px, 2.2vw, 22px);
+  color: #111;
 }
 
-.btn{
-    border-radius: 15px;
+.cardAtk {
+  bottom: 12.2%;
 }
 
-.race-text{
-    color: white;
-    position: absolute;
-    top: 13rem;
-    font-size: 20px;
-    left: 13rem;
+.cardDef {
+  bottom: 6.7%;
 }
 
-.race{
-    display: flex;
-    position: absolute;
-    top: 12.8rem;
-    left: 16.3rem;
-    width: 7.5rem;
-    height: 30px;
-    text-align: center;
-    font-size: 15px;
-    border-radius: 10px;
+/* ===== Editor Panel ===== */
+.editorPanel {
+  background: rgba(0, 0, 0, 0.45);
+  border-radius: 14px;
+  padding: 16px;
+  backdrop-filter: blur(4px);
 }
 
-.type-text{
-    color: white;
-    position: absolute;
-    top: 13rem;
-    font-size: 20px;
-    left: 10px;
+.editorHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
 }
 
-.type{
-    display: flex;
-    position: absolute;
-    top: 12.8rem;
-    left: 4.2rem;
-    width: 7rem;
-    height: 30px;
-    text-align: center;
-    font-size: 15px;
-    border-radius: 10px;
+.editorTitle {
+  margin: 0;
+  color: white;
+  font-size: clamp(18px, 2.4vw, 32px);
 }
 
-.attack-text{
-    color: white;
-    position: absolute;
-    top: 16.4rem;
-    font-size: 20px;
-    left: 10px;
+.editorForm {
+  display: grid;
+  gap: 14px;
 }
 
-.attack{
-    display: flex;
-    position: absolute;
-    top: 16rem;
-    left: 4rem;
-    width: 7rem;
-    height: 30px;
-    text-align: center;
-    font-size: 15px;
-    border-radius: 10px;
+.formRow {
+  display: grid;
+  gap: 8px;
 }
 
-.defence-text{
-    color: white;
-    position: absolute;
-    top: 16.4rem;
-    font-size: 20px;
-    left: 13rem;
+.formRow2 {
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
 }
 
-.defence{
-    display: flex;
-    position: absolute;
-    top: 16rem;
-    left: 16.3rem;
-    width: 7rem;
-    height: 30px;
-    text-align: center;
-    font-size: 15px;
-    border-radius: 10px;
+@media (max-width: 520px) {
+  .formRow2 {
+    grid-template-columns: 1fr;
+  }
 }
 
-.upload-text{
-    color: white;
-    position: absolute;
-    top: 30rem;
-    font-size: 20px;
-    left: 10px;
+.lbl {
+  color: white;
+  font-size: 14px;
+  opacity: 0.95;
 }
 
-.upload{
-    display: flex;
-    position: absolute;
-    top: 30rem;
-    left: 5rem;
-    width: 20rem;
-    height: 30px;
-    text-align: center;
-    font-size: 15px;
-    color: white;
+.txt,
+.sel,
+.ta {
+  width: 100%;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 10px;
+  padding: 10px 12px;
+  background: rgba(160, 160, 160, 0.35);
+  color: white;
+  outline: none;
 }
 
-.star-container{
-    display: flex;
-    height: 21px;
-    flex-direction: row-reverse;
-    position: absolute;
-    right: 47.2rem;
-    top: 11.2rem;
-    z-index: 1;
-
+.txt:focus,
+.sel:focus,
+.ta:focus {
+  border-color: rgba(255, 255, 255, 0.5);
 }
 
-.star-container2{
-    display: flex;
-    height: 21px;
-    flex-direction: row;
-    width: 10rem;
-    position: absolute;
-    right: 53.5rem;
-    top: 11rem;
-    z-index: 1;
-    gap: 0.5px;
+.ta {
+  min-height: 110px;
+  resize: vertical;
 }
 
-.star{
-    display: flex;
-    border-radius: 20px;
+/* Icon grids (Attribute / CardType) */
+.iconGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
 }
 
-.star2{
-    display: flex;
-    border-radius: 20px;
+.iconGridWide .iconBtn img {
+  height: 26px;
 }
 
-.attribute_card{
-    display: flex;
-    position: absolute;
-    height: 36px;
-    top: 8.3rem;
-    left: 29.5rem;
-    z-index: 1;
+.iconBtn {
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(0, 0, 0, 0.25);
+  border-radius: 12px;
+  padding: 8px;
+  cursor: pointer;
+  transition:
+    transform 0.08s ease,
+    border-color 0.12s ease;
 }
 
-.attribute_card img{
-    border-radius: 30px;
+.iconBtn img {
+  height: 22px;
+  width: auto;
+  display: block;
+  border-radius: 10px;
 }
 
-.race-container{
-    display: flex;
-    position: absolute;
-    color: black;
-    font-weight: bold;
-    font-family: Matrix;
-    font-size: 16px;
-    left: 15.5rem;
-    top: 31.3rem;
-    z-index: 1;
+.iconBtn:hover {
+  transform: translateY(-1px);
+  border-color: rgba(255, 255, 255, 0.4);
 }
 
-.name-container{
-    display: flex;
-    position: absolute;
-    font-family: Matrix;
-    font-size: 25px;
-    left: 15.5rem;
-    top: 8.4rem;
-    z-index: 1;
-    width: 30%;
-    text-align: justify;
-    color: gold;
-    letter-spacing: -1px;
+.iconBtn.selected {
+  border-color: gold;
+  box-shadow: 0 0 0 2px rgba(255, 215, 0, 0.22);
 }
 
-.desc-container{
-    display: flex;
-    position: absolute;
-    font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
-    top: 32.5rem;
-    left: 15.5rem;
-    width: 175px;
-    height: 35px;
-    overflow: auto;
-    text-align: start;
-    letter-spacing: -1;
-    font-size: 10px;
+/* Upload row */
+.uploadRow {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+  align-items: center;
 }
 
-.attack-container{
-    display: flex;
-    position: absolute;
-    font-family:'Courier New', Courier,;
-    top: 31rem ;
-    left: 28.5rem ;
-    z-index: 1;
-    font-size: 25px;
-    color: black;
+@media (max-width: 520px) {
+  .uploadRow {
+    grid-template-columns: 1fr;
+  }
 }
 
-.defence-container{
-    display: flex;
-    position: absolute;
-    font-family:'Courier New', Courier,;
-    top: 32.5rem ;
-    left: 28.5rem ;
-    z-index: 1;
-    font-size: 25px;
-    color: black;
-    letter-spacing: 1;
+.file {
+  color: white;
 }
 
-.uploadButton{
-    display: flex;
-    position: absolute;
-    top: 30rem;
-    height: 24px;
-    right: 21rem;
-    width: 10rem;
+.hint {
+  color: #d6ffd6;
+  font-size: 13px;
 }
 
-.monsterImage{
-    display: flex;
-    height: 16rem;
-    position: absolute;
-    top: 13.5rem;
-    left: 16rem;
-    width: 14.5rem;
+/* Buttons */
+.btnPrimary,
+.btnSave {
+  border: none;
+  border-radius: 12px;
+  padding: 12px 14px;
+  cursor: pointer;
+  font-weight: 700;
 }
 
-.save-container{
-    display: flex;
-    position: absolute;
-    top: 20rem;
-    left: 44rem;
+.btnPrimary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
 }
 
-.save-button{
-    display: flex;
-    width: 80px;
-    justify-content: center;
-    height: 80px;
-    align-items: center;
-    font-size: 20px;
-}
-
-.creator-container{
-    margin-left: 20rem;
+.btnSave {
+  margin-top: 6px;
+  font-size: 16px;
 }
